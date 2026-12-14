@@ -47,7 +47,9 @@ jobs:
           targets: aarch64-linux-android
 
       - name: Install cargo-ndk
-        run: cargo install cargo-ndk --locked
+        run: |
+          cargo install cargo-ndk --locked
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
 
       - name: Compile PlayRO Android
         run: android/build.sh
