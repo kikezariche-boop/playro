@@ -51,8 +51,13 @@ jobs:
           cargo install cargo-ndk --locked
           echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
           
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install English text dependency
-        run: pip3 install pyyaml
+        run: python -m pip install pyyaml
         
       - name: Build English game text
         run: ios/scripts/build-english.sh
