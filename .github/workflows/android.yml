@@ -50,6 +50,12 @@ jobs:
         run: |
           cargo install cargo-ndk --locked
           echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          
+      - name: Install English text dependency
+        run: pip3 install pyyaml
+        
+      - name: Build English game text
+        run: ios/scripts/build-english.sh
 
       - name: Compile PlayRO Android
         run: android/build.sh
